@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEXA | Heritage Private Match</title>
+    
+    <!-- Performance optimizations -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://t1.kakaocdn.net">
+    
+    <!-- Optimized font loading with font-display swap -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Serif+KR:wght@400;700&family=Pretendard:wght@300;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Serif+KR:wght@400;700&family=Pretendard:wght@300;500;700&display=swap"></noscript>
+    
+    <!-- Load TailwindCSS asynchronously -->
+    <script>
+        (function(){var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.async=true;document.head.appendChild(s);})();
+    </script>
+
+    <style>
+        :root{--h-orange:#F37021;--h-brown:#403126;--h-cream:#F9F7F2}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Serif KR',serif;background-color:#EEECE6;color:var(--h-brown);overflow-x:hidden}
+        .font-eng{font-family:'Cinzel',serif}
+        .font-sans{font-family:'Pretendard',sans-serif}
+        .luxury-card{background-color:#fff;border:1px solid #E5E5E5;box-shadow:0 20px 60px -10px rgba(64,49,38,.15);max-width:480px;width:100%;min-height:100vh;display:flex;flex-direction:column;position:relative}
+        .btn-option{background:#fff;border:1px solid #E5E5E5;transition:all .2s ease;cursor:pointer}
+        .btn-option:hover{border-color:var(--h-orange);background-color:#FFF8F3;transform:translateY(-2px)}
+        .btn-primary{background-color:var(--h-orange);color:#fff;transition:all .3s;cursor:pointer}
+        .btn-primary:hover{background-color:#D95D15;box-shadow:0 8px 20px rgba(243,112,33,.3)}
+        .fade-in{animation:fadeIn .5s ease-out forwards;opacity:0;transform:translateY(10px)}
+        @keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+        .progress-bar{height:4px;background-color:var(--h-orange);width:0%;transition:width .3s ease}
+        .ticker-wrap{width:100%;overflow:hidden;background-color:#2c2520;color:#dcdcdc;font-family:'Pretendard';font-size:10px;padding:8px 0;z-index:50;will-change:transform}
+        .ticker{display:flex;animation:ticker 25s linear infinite;white-space:nowrap}
+        .ticker-item{margin-right:40px;display:flex;align-items:center;gap:4px}
+        @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+        .blur-content{filter:blur(6px);user-select:none;pointer-events:none}
+        .hidden{display:none!important}
+        .flex{display:flex}
+        .flex-1{flex:1}
+        .flex-col{flex-direction:column}
+        .items-center{align-items:center}
+        .justify-center{justify-content:center}
+        .gap-2{gap:.5rem}
+        .gap-3{gap:.75rem}
+        .p-4{padding:1rem}
+        .p-5{padding:1.25rem}
+        .p-6{padding:1.5rem}
+        .p-8{padding:2rem}
+        .p-10{padding:2.5rem}
+        .pb-1{padding-bottom:.25rem}
+        .pb-8{padding-bottom:2rem}
+        .pb-10{padding-bottom:2.5rem}
+        .py-3{padding-top:.75rem;padding-bottom:.75rem}
+        .py-4{padding-top:1rem;padding-bottom:1rem}
+        .px-2{padding-left:.5rem;padding-right:.5rem}
+        .px-4{padding-left:1rem;padding-right:1rem}
+        .px-6{padding-left:1.5rem;padding-right:1.5rem}
+        .mb-1{margin-bottom:.25rem}
+        .mb-2{margin-bottom:.5rem}
+        .mb-4{margin-bottom:1rem}
+        .mb-6{margin-bottom:1.5rem}
+        .mb-8{margin-bottom:2rem}
+        .mb-10{margin-bottom:2.5rem}
+        .mt-1{margin-top:.25rem}
+        .my-2{margin-top:.5rem;margin-bottom:.5rem}
+        .my-4{margin-top:1rem;margin-bottom:1rem}
+        .mr-2{margin-right:.5rem}
+        .text-center{text-align:center}
+        .text-left{text-align:left}
+        .text-right{text-align:right}
+        .text-xl{font-size:1.25rem;line-height:1.75rem}
+        .text-2xl{font-size:1.5rem;line-height:2rem}
+        .text-3xl{font-size:1.875rem;line-height:2.25rem}
+        .text-4xl{font-size:2.25rem;line-height:2.5rem}
+        .text-5xl{font-size:3rem;line-height:1}
+        .text-6xl{font-size:3.75rem;line-height:1}
+        .text-xs{font-size:.75rem;line-height:1rem}
+        .text-sm{font-size:.875rem;line-height:1.25rem}
+        .font-bold{font-weight:700}
+        .font-black{font-weight:900}
+        .font-light{font-weight:300}
+        .rounded{border-radius:.25rem}
+        .rounded-xl{border-radius:.75rem}
+        .rounded-full{border-radius:9999px}
+        .border{border-width:1px}
+        .border-b{border-bottom-width:1px}
+        .border-b-2{border-bottom-width:2px}
+        .bg-white{background-color:#fff}
+        .bg-gray-100{background-color:#f3f4f6}
+        .text-gray-300{color:#d1d5db}
+        .text-gray-400{color:#9ca3af}
+        .text-gray-500{color:#6b7280}
+        .text-gray-700{color:#374151}
+        .border-gray-300{border-color:#d1d5db}
+        .shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+        .shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -1px rgba(0,0,0,.06)}
+        .shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -2px rgba(0,0,0,.05)}
+        .w-full{width:100%}
+        .w-20{width:5rem}
+        .w-28{width:7rem}
+        .w-52{width:13rem}
+        .h-1{height:.25rem}
+        .h-20{height:5rem}
+        .h-28{height:7rem}
+        .h-52{height:13rem}
+        .space-y-3>*+*{margin-top:.75rem}
+        .space-y-4>*+*{margin-top:1rem}
+        .overflow-hidden{overflow:hidden}
+        .overflow-y-auto{overflow-y:auto}
+        .relative{position:relative}
+        .absolute{position:absolute}
+        .inset-0{top:0;right:0;bottom:0;left:0}
+        .top-0{top:0}
+        .left-0{left:0}
+        .z-10{z-index:10}
+        .animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+        .animate-bounce{animation:bounce 1s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+        @keyframes bounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:translateY(0);animation-timing-function:cubic-bezier(0,0,.2,1)}}
+        .underline{text-decoration:underline}
+        .break-keep{word-break:keep-all}
+        .leading-relaxed{line-height:1.625}
+        .leading-snug{line-height:1.375}
+        .leading-tight{line-height:1.25}
+        .leading-7{line-height:1.75rem}
+        .tracking-wider{letter-spacing:.05em}
+        .tracking-widest{letter-spacing:.1em}
+        .uppercase{text-transform:uppercase}
+        .max-w-[55%]{max-width:55%}
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <div class="luxury-card overflow-hidden">
+        
+        <div class="ticker-wrap">
+            <div class="ticker">
+                <div class="ticker-item"><span style="color:#F37021">🔥</span> 강남구 30대 전문직 남성 매칭 대기 등록</div>
+                <div class="ticker-item"><span style="color:#F37021">💎</span> 서초구 20대 여성 파티 신청 완료</div>
+                <div class="ticker-item"><span style="color:#F37021">🔔</span> 판교 30대 사업가 남성 프로필 열람 중</div>
+                <div class="ticker-item"><span style="color:#F37021">💌</span> 송파구 20대 여성 매칭 성공</div>
+                <div class="ticker-item"><span style="color:#F37021">🔥</span> 용산구 30대 여성 매칭 대기 등록</div>
+            </div>
+        </div>
+
+        <div id="progress-container" class="w-full bg-gray-100 hidden">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div id="view-intro" class="flex-1 flex flex-col items-center justify-center p-8 text-center relative">
+            
+            <div class="mb-8">
+                <h1 class="font-eng text-5xl font-bold tracking-widest" style="color:#403126;margin-bottom:.5rem">HEXA</h1>
+                <p style="font-size:10px;font-family:'Pretendard';letter-spacing:.4em;color:#C2A676" class="uppercase">Premium Heritage Match</p>
+            </div>
+            
+            <div class="w-28 h-28 mb-6 flex items-center justify-center rounded-full border shadow-sm" style="background-color:#F9F7F2;border-color:#E5E5E5;font-size:3.75rem;line-height:1">
+                🦊
+            </div>
+
+            <h2 class="text-xl font-bold mb-4 leading-relaxed" style="color:#403126">
+                완벽한 조건에<br>
+                <span style="color:#F37021;border-bottom:2px solid #F37021">센스</span>를 더하다.
+            </h2>
+            
+            <p class="font-sans text-xs text-gray-500 leading-7 mb-10 font-light">
+                보여지는 <strong>육각형 스펙</strong>부터<br>
+                숨겨진 <strong>매력 지수</strong>까지.<br>
+                당신의 가치를 증명하세요.
+            </p>
+            
+            <div class="w-full space-y-3 font-sans px-4">
+                <div class="flex gap-3">
+                    <button onclick="startTest('male')" class="flex-1 py-4 border border-gray-300 bg-white rounded shadow-sm text-xs tracking-widest font-bold" style="transition:all .2s">GENTLEMAN</button>
+                    <button onclick="startTest('female')" class="flex-1 py-4 border border-gray-300 bg-white rounded shadow-sm text-xs tracking-widest font-bold" style="transition:all .2s">LADY</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-quiz" class="hidden flex-1 flex flex-col p-8 bg-white overflow-y-auto">
+            <div class="flex-1 flex flex-col justify-center py-4">
+                <div class="mb-6 flex items-center gap-2">
+                    <span id="q-icon" class="text-2xl"></span>
+                    <span id="q-category" class="font-eng text-xs font-bold tracking-widest border-b pb-1 uppercase" style="color:#F37021;border-color:#F37021">CATEGORY</span>
+                </div>
+                
+                <h2 id="q-text" class="text-xl font-bold mb-10 leading-snug break-keep fade-in" style="color:#403126">
+                    질문 내용
+                </h2>
+                
+                <div id="q-options" class="space-y-3 font-sans w-full"></div>
+            </div>
+        </div>
+
+        <div id="view-loading" class="hidden flex-1 flex flex-col items-center justify-center p-8 text-center" style="background-color:#F37021;color:#fff">
+            <div class="w-20 h-20 rounded-full flex items-center justify-center mb-6 animate-pulse text-4xl" style="background-color:rgba(255,255,255,.2)">
+                ⚖️
+            </div>
+            <h3 class="font-eng text-2xl font-bold mb-2 tracking-widest">ANALYZING</h3>
+            <p class="text-xs font-sans tracking-wider" style="color:rgba(255,255,255,.8)">Hexagon Data Processing...</p>
+        </div>
+
+        <div id="view-result" class="hidden flex-1 overflow-y-auto pb-10" style="background-color:#F9F7F2">
+            
+            <div class="bg-white p-10 pb-8 text-center relative" style="border-bottom:1px solid #E5E5E5">
+                <div class="absolute top-0 left-0 w-full h-1" style="background-color:#F37021"></div>
+                <p class="font-eng text-gray-400 uppercase mb-6" style="font-size:10px;letter-spacing:.3em">Your Heritage Identity</p>
+                
+                <div class="text-6xl mb-4" id="result-emoji">🦁</div>
+
+                <h2 id="result-persona" class="text-2xl font-black mb-1 leading-tight break-keep" style="color:#403126">청담동<br>프리패스상</h2>
+                <p id="result-tags" class="font-sans text-xs font-bold tracking-wider mb-6" style="color:#F37021">#상위1% #육각형완성 #귀족</p>
+                
+                <div class="relative w-52 h-52" style="margin:0 auto">
+                    <canvas id="hexagonChart"></canvas>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-4">
+                
+                <div class="bg-white p-5 rounded-xl border shadow-sm flex justify-between items-center" style="border-color:#E5E5E5">
+                    <div>
+                        <p class="text-xs text-gray-400 mb-1">💎 육각형 스펙 지수</p>
+                        <p class="font-eng text-3xl font-bold" style="color:#403126"><span id="hex-score">85</span><span class="text-sm text-gray-300 font-normal ml-1">/ 100</span></p>
+                    </div>
+                    <div class="text-right">
+                        <span id="hex-percent" class="text-xs font-bold px-2 py-1 rounded" style="color:#F37021;background-color:#FFF8F3">TOP 5%</span>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-xl shadow-md text-white flex justify-between items-center relative overflow-hidden" style="background-color:#403126">
+                    <div class="absolute text-6xl" style="right:-10px;top:-10px;opacity:.1">🔥</div>
+                    <div class="relative z-10">
+                        <p class="text-xs mb-1 font-bold" style="color:#F37021">🔥 히든 매력 지수</p>
+                        <p class="font-eng text-3xl font-bold text-white"><span id="charm-score">92</span><span class="text-sm font-normal ml-1" style="color:rgba(255,255,255,.5)">/ 100</span></p>
+                    </div>
+                    <div class="relative z-10 text-right max-w-[55%]">
+                        <p class="text-gray-300 leading-tight break-keep" style="font-size:10px">위기 대처 능력과 센스가 탁월하여 결혼 선호도 1순위입니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 mb-4">
+                <div class="bg-white border rounded-xl p-6 text-center relative overflow-hidden shadow-sm" style="border-color:#E5E5E5">
+                    <h3 class="font-bold text-sm mb-1" style="color:#403126">현재 매칭 가능한 이성</h3>
+                    
+                    <div id="lock-screen" class="my-4">
+                        <div class="blur-content text-4xl font-bold text-gray-300 font-eng">1,248</div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center z-10" style="background-color:rgba(255,255,255,.6)">
+                            <p class="text-gray-500 mb-2 font-sans" style="font-size:10px">결과를 공유하면 숫자가 공개됩니다</p>
+                            <button onclick="unlockResult()" class="px-4 py-2 rounded text-xs font-bold flex items-center gap-1 shadow-sm" style="background-color:#FEE500;color:#3b1e1e;transition:all .2s">
+                                <span>🔒 카톡 공유하고 확인</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="unlock-screen" class="hidden my-2">
+                        <div class="text-4xl font-eng font-bold animate-bounce" style="color:#F37021">127명</div>
+                        <p class="text-gray-400 mt-1" style="font-size:10px">지금 바로 매칭 신청이 가능합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 pb-8 space-y-3 font-sans">
+                <button onclick="applyMatch()" class="w-full text-white py-4 rounded-xl text-sm font-bold shadow-lg flex items-center justify-center gap-2" style="background-color:#F37021;transition:all .3s">
+                    <span>💌</span> 내 등급에 맞는 사람 추천받기
+                </button>
+                <button onclick="location.reload()" class="w-full py-3 text-xs text-gray-400 underline">처음으로 돌아가기</button>
+            </div>
+            
+            <div class="p-4 text-center text-gray-400 tracking-widest" style="background-color:#F9F7F2;font-size:9px">
+                © 2025 HEXA HERITAGE CLUB
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lazy load Chart.js only when needed
+        let chartLoaded = false;
+        function loadChartJS(callback) {
+            if (chartLoaded) { callback(); return; }
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+            s.onload = function() { chartLoaded = true; callback(); };
+            document.head.appendChild(s);
+        }
+
+        // Lazy load Kakao SDK only when needed
+        let kakaoLoaded = false;
+        function loadKakaoSDK(callback) {
+            if (kakaoLoaded) { callback(); return; }
+            const s = document.createElement('script');
+            s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.1/kakao.min.js';
+            s.integrity = 'sha384-kDljxUXHaJ9xAb2AzRd59KkkjCEpZFrC5IeYZhlxHG1e449Z9hCXc1b9+oXh8xXh';
+            s.crossOrigin = 'anonymous';
+            s.onload = function() { 
+                kakaoLoaded = true;
+                try { Kakao.init('YOUR_KAKAO_JS_KEY_HERE'); } catch(e) {}
+                callback();
+            };
+            document.head.appendChild(s);
+        }
+
+        let gender = 'female';
+        let currentIdx = 0;
+        let scores = { look:0, edu:0, job:0, asset:0, fam:0, pers:0, charm:0 };
+
+        const questions = [
+            { cat:"HEXAGON", icon:"💎", target:"look", q:"본인의 외모 등급 (냉정하게)", type:"hex", opts:[{t:"연예인급 / 어딜가나 주목", s:10}, {t:"자기관리 철저한 훈남/훈녀", s:8}, {t:"호감형에 깔끔한 인상", s:6}, {t:"평범함", s:4}]},
+            { cat:"HEXAGON", icon:"🎓", target:"edu", q:"최종 학력 및 지적 수준", type:"hex", opts:[{t:"국내외 명문대/석박사", s:10}, {t:"인서울 4년제", s:8}, {t:"지방 4년제/전문대", s:6}, {t:"학력 무관 (실력파)", s:5}]},
+            { cat:"HEXAGON", icon:"💼", target:"job", q:"현재 귀하의 직업적 위치", type:"hex", opts:[{t:"전문직/고수익 사업가", s:10}, {t:"대기업/공기업/안정적 직군", s:8}, {t:"성장하는 중소/프리랜서", s:6}, {t:"아직 준비 중/학생", s:4}]},
+            { cat:"HEXAGON", icon:"💰", target:"asset", q:"현실적인 자산 (부채 제외)", type:"hex", opts:[{t:"순자산 10억 이상 (자가)", s:10}, {t:"5억 ~ 10억 (기반 확실)", s:8}, {t:"1억 ~ 5억 (시드머니)", s:6}, {t:"1억 미만 (시작 단계)", s:4}]},
+            { cat:"HEXAGON", icon:"🏠", target:"fam", q:"집안 환경 (결혼 지원)", type:"hex", opts:[{t:"경제적 지원 넉넉함 (여유)", s:10}, {t:"노후 준비 완료 & 약간 지원", s:8}, {t:"각자 알아서 (자수성가)", s:6}, {t:"부양 필요할 수도 있음", s:3}]},
+            { cat:"HEXAGON", icon:"🧠", target:"pers", q:"평소 성격 (사회성)", type:"hex", opts:[{t:"리더십 있고 사교적 (E)", s:9}, {t:"신중하고 배려심 깊음 (I)", s:9}, {t:"감정 기복 심함 / 예민함", s:3}, {t:"마이웨이 / 고집 셈", s:3}]},
+            { cat:"CHARM", icon:"🦊", target:"charm", q:"소개팅 애프터 신청, 당신이라면?", type:"charm", opts:[{t:"\"주말에 맛있는 거 먹으러 가요\" (센스)", s:10}, {t:"\"시간 되실 때 연락주세요\" (배려)", s:8}, {t:"\"저 마음에 들죠?\" (근자감)", s:2}, {t:"연락 올 때까지 기다림", s:4}]},
+            { cat:"CHARM", icon:"🦊", target:"charm", q:"[돌발] 애인이 깻잎을 못 떼고 있다.", type:"charm", opts:[{t:"\"아휴 답답해\" 하며 먹어버린다 (유머)", s:10}, {t:"무심하게 젓가락으로 눌러준다 (츤데레)", s:8}, {t:"\"내 것도 떼어줘!\" (애교)", s:9}, {t:"신경 안 쓰고 내 밥만 먹는다", s:3}]},
+            { cat:"CRISIS", icon:"🔥", target:"charm", q:"[위기] 배우자가 빚을 졌다.", type:"charm", opts:[{t:"\"원팀이니까 같이 갚자\" (멘탈갑)", s:10}, {t:"\"이혼해\" (손절)", s:0}, {t:"\"나도 대출 있어..\" (동병상련)", s:5}, {t:"냉정하게 자산 처분 계획부터 짠다", s:8}]},
+            { cat:"CRISIS", icon:"🔥", target:"charm", q:"[갈등] 명절 방문 문제로 싸운다면?", type:"charm", opts:[{t:"\"이번엔 우리집, 다음엔 너네집\" (공평)", s:8}, {t:"\"각자 집은 각자 가자\" (합리)", s:7}, {t:"\"여행 가자고 하고 둘 다 안 간다\" (지혜)", s:10}, {t:"무조건 우리 집이 먼저다", s:2}]},
+            { cat:"VALUES", icon:"🕊️", target:"charm", q:"결혼 생활의 핵심은?", type:"charm", opts:[{t:"서로의 부족함을 채워주는 팀워크", s:10}, {t:"경제적 풍요와 안락함", s:6}, {t:"뜨거운 사랑과 낭만", s:7}, {t:"각자의 인생 존중 (터치 안 함)", s:5}]},
+            { cat:"CRISIS", icon:"🔥", target:"charm", q:"[육아] 딩크 합의했는데 아이가 생겼다.", type:"charm", opts:[{t:"하늘의 뜻이니 낳아서 기른다", s:9}, {t:"약속대로 낳지 않는다", s:5}, {t:"충분히 대화 후 결정한다", s:10}, {t:"서로 탓하며 싸운다", s:0}]},
+            { cat:"CHARM", icon:"🦊", target:"charm", q:"주말 데이트, 갑자기 비가 쏟아진다.", type:"charm", opts:[{t:"\"아 짜증나.. 집 갈까?\" (불평)", s:2}, {t:"\"비 오니까 파전 먹으러 가자!\" (긍정)", s:10}, {t:"가까운 실내 몰로 빠르게 이동 (대처)", s:8}, {t:"우산 사러 뛰어갔다 온다 (희생)", s:9}]},
+            { cat:"CHARM", icon:"🦊", target:"charm", q:"상대방의 유머가 재미없을 때", type:"charm", opts:[{t:"정색하며 \"그게 재밌어?\"", s:2}, {t:"일단 웃어준다 (배려)", s:8}, {t:"더 재미있는 드립으로 받아친다 (티키타카)", s:10}, {t:"무시하고 딴청 피운다", s:1}]},
+            { cat:"CRISIS", icon:"🔥", target:"charm", q:"[습관] 배우자가 양말을 자꾸 뒤집어 놓는다.", type:"charm", opts:[{t:"잔소리 폭격한다", s:4}, {t:"말없이 내가 줍는다 (포기)", s:6}, {t:"\"한 번만 더 이러면 입에 넣는다\" (유머경고)", s:10}, {t:"똑같이 빨래 안 해준다 (눈눈이이)", s:3}]},
+            { cat:"CRISIS", icon:"🔥", target:"charm", q:"[실직] 배우자가 갑자기 회사를 그만뒀다.", type:"charm", opts:[{t:"\"당장 나가서 알바라도 해!\" (압박)", s:3}, {t:"\"좀 쉬어. 내가 벌면 돼\" (능력)", s:10}, {t:"이직 준비 기간을 정해준다 (현실)", s:8}, {t:"같이 퇴사하고 여행 간다 (욜로)", s:5}]},
+            { cat:"VALUES", icon:"🕊️", target:"charm", q:"이상적인 주말 풍경은?", type:"hex", opts:[{t:"각자 취미 생활 존중", s:5}, {t:"함께 요리하고 청소하기", s:5}, {t:"교외로 드라이브/여행", s:5}, {t:"집에서 뒹굴거리며 휴식", s:5}]},
+            { cat:"VALUES", icon:"🕊️", target:"charm", q:"절대 용납할 수 없는 배우자는?", type:"hex", opts:[{t:"대화가 안 통하는 사람", s:5}, {t:"경제적으로 무능력한 사람", s:5}, {t:"이성 문제 복잡한 사람", s:5}, {t:"폭력적인 성향", s:5}]},
+            { cat:"VALUES", icon:"🕊️", target:"charm", q:"원하는 결혼 시기는?", type:"hex", opts:[{t:"1년 내 (확신이 들면)", s:5}, {t:"2~3년 내 (준비 후)", s:5}, {t:"정해두지 않음 (인연 닿으면)", s:5}, {t:"비혼도 고려 중", s:0}]}
+        ];
+
+        function startTest(g) {
+            gender = g;
+            document.getElementById('view-intro').classList.add('hidden');
+            document.getElementById('view-quiz').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+            renderQ();
+        }
+
+        function renderQ() {
+            if(currentIdx >= questions.length) { showLoading(); return; }
+            
+            const q = questions[currentIdx];
+            document.getElementById('q-category').innerText = q.cat;
+            document.getElementById('q-icon').innerText = q.icon;
+            document.getElementById('q-text').innerText = q.q;
+            
+            const textEl = document.getElementById('q-text');
+            textEl.classList.remove('fade-in');
+            void textEl.offsetWidth;
+            textEl.classList.add('fade-in');
+
+            const progress = ((currentIdx) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+
+            const container = document.getElementById('q-options');
+            container.innerHTML = '';
+
+            q.opts.forEach(function(opt, idx) {
+                const btn = document.createElement('button');
+                btn.className = "btn-option w-full p-5 text-left rounded-xl text-sm font-sans text-gray-700 fade-in";
+                btn.style.animationDelay = (idx * 0.05) + 's';
+                btn.innerHTML = '<span class="font-bold mr-2" style="color:#F37021">' + String.fromCharCode(65+idx) + '.</span> <span>' + opt.t + '</span>';
+                btn.onclick = function() { handleAnswer(q, opt); };
+                container.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(q, opt) {
+            if(q.type === 'hex' && q.target) scores[q.target] = opt.s;
+            if(q.type === 'charm') scores.charm += opt.s;
+            currentIdx++;
+            renderQ();
+        }
+
+        function showLoading() {
+            document.getElementById('view-quiz').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('view-loading').classList.remove('hidden');
+            setTimeout(showResult, 2000);
+        }
+
+        function showResult() {
+            document.getElementById('view-loading').classList.add('hidden');
+            document.getElementById('view-result').classList.remove('hidden');
+
+            const hexSum = scores.look + scores.edu + scores.job + scores.asset + scores.fam + scores.pers;
+            const hexScore100 = Math.round((hexSum / 60) * 100);
+            const charmScore100 = Math.round((scores.charm / 100) * 100);
+
+            let persona="", tags="", emoji="", percentStr="";
+            
+            if(hexScore100 >= 90) { 
+                persona = "청담동 프리패스상"; tags = "#상위1% #육각형완성 #귀족"; emoji = "🦁"; percentStr = "TOP 1%";
+            } else if(hexScore100 >= 80) { 
+                persona = "판교 현금부자"; tags = "#능력캐 #자수성가 #실속파"; emoji = "🦅"; percentStr = "TOP 5%";
+            } else if(hexScore100 >= 60) {
+                if(charmScore100 >= 80) {
+                    persona = "성수동 힙스터"; tags = "#매력만점 #센스쟁이 #인기폭발"; emoji = "🦊"; percentStr = "TOP 20%";
+                } else {
+                    persona = "대치동 모범생"; tags = "#안정적 #성실함 #1등신랑감"; emoji = "🐴"; percentStr = "TOP 20%";
+                }
+            } else { 
+                persona = "잠실 야망가"; tags = "#성장캐 #잠재력 #대기만성"; emoji = "🦌"; percentStr = "TOP 50%";
+            }
+
+            document.getElementById('result-persona').innerText = persona;
+            document.getElementById('result-tags').innerText = tags;
+            document.getElementById('result-emoji').innerText = emoji;
+            document.getElementById('hex-score').innerText = hexScore100;
+            document.getElementById('hex-percent').innerText = percentStr;
+            document.getElementById('charm-score').innerText = Math.min(100, charmScore100 + 20);
+
+            loadChartJS(function() {
+                new Chart(document.getElementById('hexagonChart').getContext('2d'), {
+                    type: 'radar',
+                    data: {
+                        labels: ['외모', '학력', '직업', '자산', '집안', '성격'],
+                        datasets: [{
+                            label: 'MY SPECS',
+                            data: [scores.look, scores.edu, scores.job, scores.asset, scores.fam, scores.pers],
+                            backgroundColor: 'rgba(243, 112, 33, 0.1)',
+                            borderColor: '#F37021',
+                            borderWidth: 2,
+                            pointBackgroundColor: '#F37021',
+                            pointBorderColor: '#fff',
+                            pointRadius: 3
+                        }]
+                    },
+                    options: {
+                        scales: { r: { min: 0, max: 10, ticks: { display: false }, pointLabels: { font: { size: 10, family: 'Pretendard' }, color: '#403126' } } },
+                        plugins: { legend: { display: false } },
+                        maintainAspectRatio: false
+                    }
+                });
+            });
+        }
+
+        function unlockResult() {
+            loadKakaoSDK(function() {
+                try {
+                    Kakao.Share.sendDefault({
+                        objectType: 'feed',
+                        content: {
+                            title: "나의 결혼 계급: " + document.getElementById('result-persona').innerText,
+                            description: "상위 1% 육각형 인재 등극! 당신의 등급도 확인해보세요.",
+                            imageUrl: 'https://cdn-icons-png.flaticon.com/512/616/616412.png',
+                            link: { mobileWebUrl: location.href, webUrl: location.href }
+                        },
+                        buttons: [{ title: '결과 확인하기', link: { mobileWebUrl: location.href, webUrl: location.href } }]
+                    });
+                } catch(e) {}
+            });
+            setTimeout(function() {
+                document.getElementById('lock-screen').classList.add('hidden');
+                document.getElementById('unlock-screen').classList.remove('hidden');
+            }, 1000);
+        }
+
+        function applyMatch() { 
+            if(confirm("대기 리스트에 등록하시겠습니까?")) alert("등록되었습니다. 담당 매니저가 연락드립니다."); 
+        }
+    </script>
+</body>
+</html>
